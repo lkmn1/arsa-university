@@ -1,0 +1,11 @@
+FROM mysql:5.7
+
+# Copy the database schema and initialization script
+COPY database.sql /docker-entrypoint-initdb.d/
+COPY init.sh /docker-entrypoint-initdb.d/
+
+# Make sure the script is executable
+RUN chmod +x /docker-entrypoint-initdb.d/init.sh
+
+# Ensure the copied files are owned by root
+USER root
